@@ -1,0 +1,1 @@
+{"description":"Laboratório de chave de ordenação fracionária para listas arrastáveis: mover altera um registro só, sem renumerar a lista.","name":"fractional-order-lab","private":true,"scripts":{"exemplo":"node examples/uso.js","test":"node --test"},"type":"module","version":"1.0.0"}
