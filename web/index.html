@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de chave de ordenação fracionária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span> demonstração no navegador</span>
+    <h1>Arrastar um item altera um registro só</h1>
+    <p class="sub">Cada tarefa guarda uma chave curta de texto, como uma fração entre os vizinhos. Ao arrastar, somente a tarefa movida recebe chave nova. Renumerar posições inteiras alteraria todos os registros entre a origem e o destino.</p>
+  </header>
+
+  <section class="cartao">
+    <div class="linha-busca">
+      <input id="nova-tarefa" type="text" placeholder="Nome da tarefa nova" aria-label="Nome da tarefa nova">
+      <button class="primario" id="adicionar" type="button">Adicionar no topo</button>
+    </div>
+    <div class="lista-arrastavel" id="lista" aria-live="polite"></div>
+    <p class="resumo" id="resumo"></p>
+    <div class="acoes">
+      <button class="secundario" id="apertar" type="button">Inserir 40 vezes no mesmo vão</button>
+      <button class="secundario" id="rebalancear" type="button">Rebalancear as chaves</button>
+      <button class="secundario" id="restaurar" type="button">Restaurar a lista</button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+  </section>
+
+  <section class="grade">
+    <article class="cartao passo">
+      <span class="numero">1</span>
+      <h2>A chave é uma fração</h2>
+      <p>A chave em base 36 ordena como texto comum. Entre duas chaves sempre cabe outra, abrindo uma casa a mais quando os vizinhos estão colados.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">2</span>
+      <h2>Um registro por movimento</h2>
+      <p>Mover, inserir e remover não tocam na chave de mais ninguém. O buraco deixado por uma remoção é normal e não precisa de correção.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">3</span>
+      <h2>Rebalancear de vez em quando</h2>
+      <p>Inserir sempre no mesmo vão alonga a chave aos poucos. Quando ela passa do limite, um rebalanceamento devolve chaves curtas mantendo a ordem.</p>
+    </article>
+  </section>
+
+  <footer class="rodape">
+    Projeto pessoal de estudo. Código e testes no <a href="https://github.com/LowM1nt/fractional-order-lab">repositório no GitHub</a>.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
